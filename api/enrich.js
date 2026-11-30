@@ -115,9 +115,11 @@ export default async function handler(req, res) {
     if (!haveDb()) { res.status(503).json({ error: 'db_not_configured' }); return; }
     const limit = Math.min(parseInt(q.limit, 10) || 100, 400);
 
-    // 아직 상세 미보강 기관 선택 (detail_synced_at 없음)
+    // 아직 상세 미보강 "요양원(LTC)" 기관 선택 (detail_synced_at 없음).
+    // 같은 facilities 표에 요양병원(domain=HOSPITAL, id 'H-…')도 있으므로 반드시 LTC 만 고른다.
     const p = new URLSearchParams();
-    p.set('select', 'id,type_code,sido');
+    p.set('select', 'id,type_code,sido,domain');
+    p.append('domain', 'eq.LTC');
     p.append('detail_synced_at', 'is.null');
     if (q.sido) p.append('sido', `eq.${q.sido}`);
     if (q.pttn) p.append('type_code', `eq.${q.pttn}`);
@@ -130,12 +132,14 @@ export default async function handler(req, res) {
     }
 
     const started = Date.now();
-    let updated = 0, errors = 0, processed = 0;
+    let updated = 0, errors = 0, processed = 0, skippedNonLtc = 0;
     const CONCURRENCY = 4; // 초당 30tps 한도 고려
     for (let i = 0; i < targets.length; i += CONCURRENCY) {
       if (Date.now() - started > 48000) break;
       const slice = targets.slice(i, i + CONCURRENCY);
       await Promise.all(slice.map(async (t) => {
+        // 처리 직전 재확인: 요양원이 아니면 API 호출·표시 없이 건너뛴다.
+        if (!isLtcTarget(t)) { skippedNonLtc += 1; return; }
         processed += 1;
         try {
           const d = await fetchDetail(key, t.id, t.type_code || 'A03');
@@ -145,7 +149,7 @@ export default async function handler(req, res) {
           if (m.phone) patch.phone = m.phone;
           if (m.post_no) patch.post_no = m.post_no;
           if (m.capacity != null) { patch.capacity = m.capacity; patch.current_count = m.current_count; }
-          await sb(`facilities?id=eq.${encodeURIComponent(t.id)}`, {
+          await sb(`facilities?id=eq.${encodeURIComponent(t.id)}&domain=eq.LTC`, {
             method: 'PATCH', prefer: 'return=minimal', body: patch,
           });
           if (m.phone || m.post_no || m.capacity != null) updated += 1;
@@ -153,10 +157,15 @@ export default async function handler(req, res) {
       }));
       await sleep(250);
     }
-    res.status(200).json({ ok: true, picked: targets.length, processed, updated, errors, elapsedMs: Date.now() - started });
+    res.status(200).json({ ok: true, picked: targets.length, processed, updated, errors, skippedNonLtc, elapsedMs: Date.now() - started });
   } catch (e) {
     console.error('[enrich]', e);
     res.status(500).json({ error: 'enrich_failed', detail: String(e.message || e).slice(0, 300) });
   }
 }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// 요양원(LTC) 행만 true. 요양병원(domain=HOSPITAL 또는 id 'H-…')·domain 없음은 false.
+export function isLtcTarget(t) {
+  return Boolean(t) && t.domain === 'LTC' && typeof t.id === 'string' && t.id !== '' && !t.id.startsWith('H-');
+}
