@@ -331,6 +331,50 @@ footer.site .disclaimer { border-top: 1px solid #3a444c; margin-top: 30px; paddi
 .about-values .v h3 { margin-bottom: 6px; color: var(--green-dark); }
 @media (max-width: 700px) { .about-values { grid-template-columns: 1fr; } }
 
+/* ---------- 페이지 제목(목록 화면 공통) ---------- */
+.page-head { margin: 18px 0 12px; }
+.page-head h1 { font-size: 1.7rem; line-height: 1.35; word-break: keep-all; }
+.page-head-lead { color: var(--gray); margin-top: 6px; word-break: keep-all; }
+
+/* ---------- 두 갈래 상호 안내 배너 ---------- */
+/* 목록 화면과 첫 화면에서 다른 쪽 갈래로 바로 건너가게 하는 띠 모양 링크.
+   주 색은 이 페이지의 갈래, .alt 는 반대 갈래. */
+.xlink {
+  display: flex; align-items: center; gap: 14px;
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green);
+  border-radius: var(--radius); padding: 14px 18px; margin: 14px 0 18px;
+  box-shadow: var(--shadow); transition: .15s;
+}
+.xlink:hover, .xlink:focus-visible { box-shadow: var(--shadow-lg); border-color: var(--green); }
+.xlink-ico { flex: 0 0 auto; font-size: 1.5rem; line-height: 1; }
+.xlink-txt { flex: 1 1 auto; min-width: 0; }
+.xlink-txt strong { display: block; font-size: 1rem; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.xlink-txt span { display: block; font-size: .9rem; line-height: 1.5; color: var(--gray); margin-top: 2px; word-break: keep-all; }
+.xlink-go { flex: 0 0 auto; align-self: center; color: var(--green); font-weight: 800; font-size: .95rem; white-space: nowrap; }
+.xlink.alt { border-left-color: var(--orange); }
+.xlink.alt:hover, .xlink.alt:focus-visible { border-color: var(--orange); }
+.xlink.alt .xlink-go { color: var(--orange-dark); }
+
+/* ---------- 첫 화면 두 갈래 카드 ---------- */
+.pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
+  padding-top: 16px; border-top: 1px dashed var(--line); }
+.pick { display: block; background: #fbfcfc; border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 16px; transition: .15s; }
+.pick:hover, .pick:focus-visible { background: var(--green-light); border-color: var(--green); }
+.pick strong { display: block; font-size: 1rem; line-height: 1.4; color: var(--ink); word-break: keep-all; }
+.pick span { display: block; font-size: .86rem; line-height: 1.5; color: var(--gray); margin-top: 2px;
+  word-break: keep-all; }
+.pick .pick-go { color: var(--green); font-weight: 800; font-size: .9rem; margin-top: 4px; }
+
+@media (max-width: 1100px) {
+  /* 메뉴가 다섯 개로 늘어나 좁은 화면에서 한 줄을 넘지 않게 간격을 줄이고,
+     로고 옆 설명을 감춰 메뉴 자리를 비운다(글자 크기 설정은 그대로). */
+  header.site .wrap { gap: 14px; }
+  nav.main ul { gap: 16px; }
+  nav.main a { white-space: nowrap; }
+  .logo .logo-tag { display: none; }
+}
+
 /* ---------- 반응형 ---------- */
 @media (max-width: 960px) {
   nav.main { display: none; }
@@ -354,4 +398,7 @@ footer.site .disclaimer { border-top: 1px solid #3a444c; margin-top: 30px; paddi
   .type-grid, .collection-grid, .guide-grid, .region-grid { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: 1.6rem; }
   .search-actions { flex-direction: column; }
+  .pick-row { grid-template-columns: 1fr; }
+  .xlink { flex-wrap: wrap; row-gap: 6px; padding: 13px 15px; }
+  .xlink-go { flex: 1 1 100%; text-align: right; }
 }

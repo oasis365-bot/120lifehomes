@@ -3,17 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시설 검색 | 120 라이프홈즈</title>
-<meta name="description" content="지역과 시설 유형, 기관명으로 전국 장기요양기관을 검색합니다. 국민건강보험공단 공공데이터 기반.">
+<title>요양원·장기요양시설 찾기 | 120 라이프홈즈</title>
+<meta name="description" content="노인요양시설·그룹홈·주야간보호·방문요양 등 일상 돌봄이 필요한 어르신 시설을 지역과 유형, 기관명으로 검색합니다. 국민건강보험공단 공공데이터 기반.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261120a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201a">
 </head>
 <body style="font-family:'Noto Sans KR',sans-serif">
 <div id="chrome-header"></div>
 
 <main class="wrap">
-  <div class="breadcrumb"><a href="index.html">홈</a> › 시설 검색</div>
+  <div class="breadcrumb"><a href="index.html">홈</a> › 요양시설 찾기</div>
+
+  <header class="page-head">
+    <h1>요양원 · 장기요양시설 찾기</h1>
+    <p class="page-head-lead">노인요양시설·그룹홈·주야간보호·방문요양 등 일상 돌봄이 필요한 어르신 시설 검색</p>
+  </header>
+
+  <a class="xlink" href="hospital.html">
+    <span class="xlink-ico" aria-hidden="true">🏥</span>
+    <span class="xlink-txt">
+      <strong>치료·의료 관리가 필요하신가요?</strong>
+      <span>의료진이 상주하는 요양병원은 따로 찾아보세요.</span>
+    </span>
+    <span class="xlink-go">요양병원 찾기 →</span>
+  </a>
 
   <div class="search-layout">
     <aside class="filters">
@@ -84,7 +98,7 @@
 
 <script src="assets/js/regioncodes.js?v=20261120a"></script>
 <script src="assets/js/data.js?v=20261125a"></script>
-<script src="assets/js/app.js?v=20261125a"></script>
+<script src="assets/js/app.js?v=20261201a"></script>
 <script>
   mountChrome("search");
   const params = qs();

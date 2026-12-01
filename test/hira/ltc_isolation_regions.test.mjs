@@ -154,9 +154,12 @@ test('예시 데이터: 요양원 상세 — 요양원은 ON/OFF 모두 200, 요
   }
 });
 
-test('정적: 요양원 화면(search.html·index.html)은 그대로 — domain 을 보내지 않아도 서버가 요양원만 준다', () => {
+test('정적: 요양원 화면(search.html·index.html)은 domain 을 보내지 않는다 — 서버가 요양원만 준다', () => {
+  // 2026-12-01 개편: 메뉴·첫 화면·검색 화면에서 요양병원으로 가는 <a href> 링크는 허용한다.
+  //  다만 요양원 화면이 병원 코드를 싣거나 domain 필터를 보내면 안 된다.
   for (const f of ['search.html', 'index.html']) {
-    assert.equal(/domain=|hospital/i.test(read(f).replace(/<!--[^]*?-->/g, '')), false, f);
+    const src = read(f).replace(/<!--[^]*?-->/g, '');
+    assert.equal(/domain=|hospital\.js|\/api\/hospital\//i.test(src), false, f);
   }
 });
 

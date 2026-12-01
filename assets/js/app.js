@@ -39,10 +39,11 @@ function mountChrome(activePage) {
     </a>
     <button class="menu-toggle" onclick="toggleMenu()" aria-label="메뉴">☰</button>
     <nav class="main"><ul>
-      <li><a href="search.html" data-p="search">시설 찾기</a></li>
+      <li><a href="search.html" data-p="search">요양시설 찾기</a></li>
+      <li><a href="hospital.html" data-p="hospital">요양병원 찾기</a></li>
       <li><a href="guide.html" data-p="guide">돌봄 가이드</a></li>
       <li><a href="consult.html" data-p="consult">무료 입소 상담</a></li>
-      <li><a href="${NEWS_URL}" rel="noopener">120 LIFE NEWS · 생활뉴스</a></li>
+      <li><a href="${NEWS_URL}" rel="noopener">120 LIFE NEWS</a></li>
     </ul></nav>
   </div></header>`;
 
@@ -64,6 +65,7 @@ function mountChrome(activePage) {
         <li><a href="search.html?type=%EC%A3%BC%EC%95%BC%EA%B0%84%EB%B3%B4%ED%98%B8">주야간보호</a></li>
         <li><a href="search.html?type=%EB%B0%A9%EB%AC%B8%EC%9A%94%EC%96%91">방문요양</a></li>
         <li><a href="search.html">전체 시설 검색</a></li>
+        <li><a href="hospital.html">요양병원 찾기</a></li>
       </ul></div>
       <div><h4>가이드</h4><ul>
         <li><a href="guide-grade.html">장기요양등급 신청</a></li>
