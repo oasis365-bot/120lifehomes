@@ -546,7 +546,9 @@ test('HTML: hospital.html · hospital-facility.html 구조', () => {
   assert.ok(h.includes('assets/js/hospital.js'));
   assert.ok(h.includes('aria-live="polite"'));
   assert.ok(h.includes('<label for="h-q"'));
-  assert.ok(h.includes('noindex'));
+  // 2026-12-01: 기능이 켜져 실제 검색이 동작하므로 색인을 막지 않는다.
+  assert.equal(h.includes('noindex'), false, 'hospital.html 은 색인 허용');
+  assert.ok(h.includes('mountChrome("hospital")'), 'hospital.html 메뉴 active 표시');
   assert.equal(/onerror=|onclick=|onload=/.test(h), false);
   const d = read('hospital-facility.html');
   assert.ok(d.includes('id="hospital-detail"'));
@@ -554,31 +556,37 @@ test('HTML: hospital.html · hospital-facility.html 구조', () => {
   assert.ok(d.includes('assets/js/hospital.js'));
 });
 
-test('LTC 회귀: 기존 화면·스크립트가 요양병원 코드를 참조하지 않는다', () => {
-  for (const f of ['index.html', 'search.html', 'facility.html', 'assets/js/app.js', 'assets/js/data.js', 'assets/js/regioncodes.js']) {
+test('LTC 회귀: 기존 화면은 요양병원으로 “이동”만 하고 병원 코드를 싣지 않는다', () => {
+  // 2026-12-01 개편으로 메뉴·첫 화면·검색 화면에서 요양병원으로 가는 <a href> 링크는 허용한다.
+  //  다만 LTC 화면이 hospital.js 를 로드하거나 병원 API 를 직접 부르면 안 된다.
+  for (const f of ['index.html', 'search.html', 'facility.html', 'assets/js/data.js', 'assets/js/regioncodes.js']) {
     const src = read(f);
-    assert.equal(/hospital\.js|hospital\.html|hospital-facility|\/api\/hospital\//.test(src), false, `${f} 가 요양병원 코드 참조`);
+    assert.equal(/hospital\.js|hospital-facility|\/api\/hospital\//.test(src), false, `${f} 가 요양병원 코드 참조`);
   }
+  // app.js 는 공통 크롬(메뉴·푸터)에서 링크만 만든다.
+  const app = read('assets/js/app.js');
+  assert.equal(/hospital\.js|hospital-facility|\/api\/hospital\//.test(app), false, 'app.js 가 요양병원 코드 참조');
+  assert.ok(app.includes('href="hospital.html"'), 'app.js 메뉴·푸터 링크');
   // 공통 함수는 그대로
   assert.ok(read('assets/js/app.js').includes('function mountChrome'));
   assert.ok(read('assets/js/data.js').includes('function ymd'));
-  // style.css 는 무변경 — hospital.css 는 별도 파일
+  // style.css 는 여전히 병원 전용 규칙을 갖지 않는다 — hospital.css 가 별도 파일
   assert.equal(/요양병원|hospital/i.test(read('assets/css/style.css')), false);
 });
 
-test('메뉴·홈 링크에 요양병원 항목을 추가하지 않았다 (Production 노출 금지)', () => {
-  assert.equal(read('assets/js/app.js').includes('hospital.html'), false);
-  assert.equal(read('index.html').includes('hospital.html'), false);
+test('메뉴·홈 화면에서 요양병원 찾기로 바로 갈 수 있다', () => {
+  assert.ok(read('assets/js/app.js').includes('href="hospital.html"'));
+  assert.ok(read('index.html').includes('href="hospital.html"'));
 });
 
 /* ================= 1B-4D PR 전 최종 통합점검 ================= */
 
-// 1. 검색엔진 차단
-test('통합: 두 페이지 모두 robots noindex,nofollow', () => {
-  for (const f of ['hospital.html', 'hospital-facility.html']) {
-    const h = read(f);
-    assert.match(h, /<meta\s+name="robots"\s+content="noindex,\s*nofollow">/i, `${f} robots meta`);
-  }
+// 1. 검색엔진 처리 — 검색 화면은 색인 허용, JS로만 그리는 상세 화면은 계속 차단
+test('통합: hospital.html 은 색인 허용, hospital-facility.html 은 noindex 유지', () => {
+  const h = read('hospital.html');
+  assert.equal(/<meta\s+name="robots"/i.test(h), false, 'hospital.html robots meta 없음');
+  const d = read('hospital-facility.html');
+  assert.match(d, /<meta\s+name="robots"\s+content="noindex,\s*nofollow">/i, 'hospital-facility.html robots meta');
 });
 
 // 2. /api/flags 실패도 fail-closed — 모든 경우 병원 API 호출 0

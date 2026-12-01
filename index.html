@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>120 라이프홈즈 | 전국 요양시설·장기요양기관 검색</title>
-<meta name="description" content="전국 2만 7천여 개 장기요양기관(요양원·그룹홈·주야간보호·방문요양)을 지역과 유형으로 검색하세요. 국민건강보험공단 공공데이터 기반. 무료 입소 상담 제공.">
+<meta name="description" content="전국 3만 1천여 개 장기요양기관(요양원·그룹홈·주야간보호·방문요양)과 요양병원을 지역과 유형으로 검색하세요. 국민건강보험공단·건강보험심사평가원 공공데이터 기반. 무료 입소 상담 제공.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261120a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201a">
 </head>
 <body style="font-family:'Noto Sans KR',sans-serif">
 <div id="chrome-header"></div>
@@ -15,16 +15,16 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>우리 가족을 위한 요양시설,<br><span class="hl">전국 31,000곳</span>에서 찾아보세요</h1>
+      <h1>우리 가족을 위한 요양시설,<br><span class="hl">전국 3만 1천여 곳</span>에서 찾아보세요</h1>
       <p class="lead">국민건강보험공단 공공데이터 기반으로 전국 장기요양기관을 지역·유형으로 검색합니다.</p>
       <div class="stat-row">
-        <div><strong>31,028</strong>등록 기관</div>
+        <div><strong id="statTotal">31,000+</strong>등록 기관</div>
         <div><strong>17개</strong>시도 전역</div>
         <div><strong>무료</strong>입소 상담</div>
       </div>
 
       <div class="searchbox">
-        <h2>🔍 조건으로 시설 찾기</h2>
+        <h2>🔍 조건으로 요양시설 찾기</h2>
         <form class="search-grid" action="search.html" method="get" style="grid-template-columns:1fr 1fr 1fr">
           <div class="field">
             <label for="sido">지역</label>
@@ -44,6 +44,18 @@
           </div>
         </form>
         <div class="quick-tags" id="quickTags"><span>인기 검색 :</span></div>
+        <div class="pick-row">
+          <a class="pick" href="search.html">
+            <strong>요양원 · 장기요양시설</strong>
+            <span>노인요양시설·그룹홈·주야간보호·방문요양</span>
+            <span class="pick-go">요양시설 찾기 →</span>
+          </a>
+          <a class="pick" href="hospital.html">
+            <strong>요양병원</strong>
+            <span>치료·의료 관리가 필요한 어르신</span>
+            <span class="pick-go">요양병원 찾기 →</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -88,7 +100,7 @@
 
 <script src="assets/js/regioncodes.js?v=20261120a"></script>
 <script src="assets/js/data.js?v=20261125a"></script>
-<script src="assets/js/app.js?v=20261125a"></script>
+<script src="assets/js/app.js?v=20261201a"></script>
 <script>
   mountChrome("");
 
@@ -124,9 +136,11 @@
     `<details class="faq-item"><summary>${f.q}</summary><div class="ans">${f.a}</div></details>`).join("");
 
   // 최근 지정된 기관
+  const elStatTotal = document.getElementById("statTotal");
   fetch("/api/facilities?sort=new&size=3")
     .then(r => r.json())
     .then(d => {
+      if (elStatTotal && Number.isFinite(d.total) && d.total > 0) elStatTotal.textContent = d.total.toLocaleString();
       const el = document.getElementById("newFacilities");
       el.innerHTML = (d.items && d.items.length)
         ? d.items.map(facilityCardHTML).join("")

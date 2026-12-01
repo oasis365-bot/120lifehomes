@@ -33,9 +33,10 @@ function renderChrome() {
 test('메뉴(PC·모바일 공용 nav.main)와 푸터에 NEWS 링크가 하나씩 있다', () => {
   const { header, footer } = renderChrome();
   const nav = header.slice(header.indexOf('<nav class="main">'));
-  const link = '<a href="https://120lifenews.co.kr/" rel="noopener">120 LIFE NEWS · 생활뉴스</a>';
-  assert.equal(nav.split(link).length - 1, 1, '메뉴 링크 1개');
-  assert.equal(footer.split(link).length - 1, 1, '푸터 링크 1개');
+  const navLink = '<a href="https://120lifenews.co.kr/" rel="noopener">120 LIFE NEWS</a>';
+  const footerLink = '<a href="https://120lifenews.co.kr/" rel="noopener">120 LIFE NEWS · 생활뉴스</a>';
+  assert.equal(nav.split(navLink).length - 1, 1, '메뉴 링크 1개');
+  assert.equal(footer.split(footerLink).length - 1, 1, '푸터 링크 1개');
 });
 
 test('NEWS 링크에 추적 파라미터·새 창 강제·배너가 없다', () => {
@@ -71,7 +72,10 @@ test('확정된 회사 정보만 표시한다(상호·사업자번호·대표·�
   assert.ok(!footer.includes('통신판매업'), '미확인 신고번호 항목 없음');
 });
 
-test('요양병원 링크는 아직 메뉴에 없다(공개 승인 전)', () => {
-  const { header } = renderChrome();
-  assert.ok(!header.includes('hospital.html'));
+test('메뉴와 푸터에서 요양시설·요양병원 두 갈래로 바로 갈 수 있다', () => {
+  const { header, footer } = renderChrome();
+  const nav = header.slice(header.indexOf('<nav class="main">'));
+  assert.equal(nav.split('<a href="search.html" data-p="search">요양시설 찾기</a>').length - 1, 1, '요양시설 메뉴 1개');
+  assert.equal(nav.split('<a href="hospital.html" data-p="hospital">요양병원 찾기</a>').length - 1, 1, '요양병원 메뉴 1개');
+  assert.ok(footer.includes('<a href="hospital.html">요양병원 찾기</a>'), '푸터 요양병원 링크');
 });
