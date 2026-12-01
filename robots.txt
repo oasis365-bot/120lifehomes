@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://120lifehomes.com/sitemap.xml
+Sitemap: https://www.120lifehomes.com/sitemap.xml
