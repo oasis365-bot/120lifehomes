@@ -35,11 +35,11 @@ function mountChrome(activePage) {
   <header class="site"><div class="wrap">
     <a href="index.html" class="logo">
       <img src="assets/logo-120lifehomes.png?v=2" alt="120라이프홈즈 · 120 Life HOMES" class="logo-img" width="1405" height="478">
-      <span class="logo-tag">전국 요양시설<br>정보 리뷰 포털</span>
+      <span class="logo-tag">전국 요양시설·<br>요양병원 검색</span>
     </a>
     <button class="menu-toggle" onclick="toggleMenu()" aria-label="메뉴">☰</button>
     <nav class="main"><ul>
-      <li><a href="search.html" data-p="search">요양시설 찾기</a></li>
+      <li><a href="search.html" data-p="search">요양원·시설 찾기</a></li>
       <li><a href="hospital.html" data-p="hospital">요양병원 찾기</a></li>
       <li><a href="guide.html" data-p="guide">돌봄 가이드</a></li>
       <li><a href="consult.html" data-p="consult">무료 입소 상담</a></li>
