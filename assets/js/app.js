@@ -34,7 +34,7 @@ function mountChrome(activePage) {
   </div></div>
   <header class="site"><div class="wrap">
     <a href="index.html" class="logo">
-      <img src="assets/logo.svg?v=4" alt="120 LIFE homes" class="logo-img">
+      <img src="assets/logo-120lifehomes.png?v=1" alt="120라이프홈즈 · 120 Life HOMES" class="logo-img" width="1405" height="460">
       <span class="logo-tag">전국 요양시설<br>정보 리뷰 포털</span>
     </a>
     <button class="menu-toggle" onclick="toggleMenu()" aria-label="메뉴">☰</button>
