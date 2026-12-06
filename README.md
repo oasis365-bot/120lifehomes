@@ -41,13 +41,15 @@
 
 ## 로고 교체 방법
 
-로고는 `assets/logo.svg` 파일입니다. 헤더에서 `assets/js/app.js` 의 `mountChrome()` 안
-`<img src="assets/logo.svg" ...>` 로 불러오고, 오른쪽 `<span class="logo-tag">` 이 "전국 요양시설
-정보 리뷰 포털" 부가문구입니다.
+로고는 `assets/logo-120lifehomes.png` 파일입니다(2026-12-06 새 마스트헤드로 교체). 헤더에서
+`assets/js/app.js` 의 `mountChrome()` 안 `<img src="assets/logo-120lifehomes.png" ...>` 로 불러오고,
+오른쪽 `<span class="logo-tag">` 이 "전국 요양시설 정보 리뷰 포털" 부가문구입니다.
 
-- **로고 이미지만 교체**: `assets/logo.svg` 를 새 파일로 덮어쓰기 (SVG 권장, PNG면 배경 투명)
-- **크기 조정**: `assets/css/style.css` 의 `.logo .logo-img { height: 46px }`
+- **로고 이미지만 교체**: `assets/logo-120lifehomes.png` 를 새 파일로 덮어쓰기 (PNG면 배경 투명).
+  원본의 투명 여백을 잘라 1405×460 으로 줄여 두었고(가로:세로 ≈ 3.05:1), CSS 높이만으로 크기가 정해집니다.
+- **크기 조정**: `assets/css/style.css` 의 `.logo .logo-img { height: 56px }` (모바일 560px 이하 40px)
 - **부가문구 수정/삭제**: `app.js` 의 `<span class="logo-tag">...</span>`
+- **alt 문구**: `alt="120라이프홈즈 · 120 Life HOMES"`
 
 ## 실행 방법
 
