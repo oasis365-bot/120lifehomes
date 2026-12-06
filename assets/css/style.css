@@ -134,8 +134,8 @@ nav.main .cta:hover { background: var(--orange-dark); }
   padding: 6px 14px; border-radius: 999px; font-weight: 600;
 }
 .quick-tags a:hover { background: var(--green); color: #fff; }
-.quick-tags a.tag-hospital { background: #fdeee3; color: var(--orange-dark); }
-.quick-tags a.tag-hospital:hover { background: var(--orange); color: #fff; }
+.quick-tags a.tag-med { background: #fdeee3; color: var(--orange-dark); }
+.quick-tags a.tag-med:hover { background: var(--orange); color: #fff; }
 
 /* ---------- 섹션 공통 ---------- */
 section.block { padding: 44px 0; }
