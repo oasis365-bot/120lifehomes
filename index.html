@@ -9,7 +9,7 @@
 <meta name="description" content="전국 3만 1천여 개 장기요양기관(요양원·그룹홈·주야간보호·방문요양)과 요양병원을 지역과 유형으로 검색하세요. 국민건강보험공단·건강보험심사평가원 공공데이터 기반. 무료 입소 상담 제공.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261206a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207a">
 </head>
 <body style="font-family:'Noto Sans KR',sans-serif">
 <div id="chrome-header"></div>
@@ -17,16 +17,17 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>우리 가족을 위한 요양시설,<br><span class="hl">전국 3만 1천여 곳</span>에서 찾아보세요</h1>
-      <p class="lead">국민건강보험공단 공공데이터 기반으로 전국 장기요양기관을 지역·유형으로 검색합니다.</p>
+      <h1>우리 가족을 위한 요양원·요양병원,<br><span class="hl">전국 3만 2천여 곳</span>에서 찾아보세요</h1>
+      <p class="lead">국민건강보험공단·건강보험심사평가원 공공데이터를 기반으로, 전국 장기요양기관 3만 1천여 곳과 요양병원 1,270여 곳을 지역·유형으로 검색합니다.</p>
       <div class="stat-row">
-        <div><strong id="statTotal">31,000+</strong>등록 기관</div>
+        <div><strong id="statTotal">31,000+</strong>장기요양기관</div>
+        <div><strong>1,270+</strong>요양병원</div>
         <div><strong>17개</strong>시도 전역</div>
         <div><strong>무료</strong>입소 상담</div>
       </div>
 
       <div class="searchbox">
-        <h2>🔍 조건으로 요양시설 찾기</h2>
+        <h2>🔍 조건으로 요양원·시설 찾기</h2>
         <form class="search-grid search-grid--3" action="search.html" method="get">
           <div class="field">
             <label for="sido">지역</label>
@@ -41,7 +42,7 @@
             <input id="q" name="q" type="text" placeholder="예) 행복요양원">
           </div>
           <div class="search-actions" style="grid-column:1/-1">
-            <button type="submit" class="btn btn-primary btn-lg">시설 검색</button>
+            <button type="submit" class="btn btn-primary btn-lg">요양원·시설 검색</button>
             <a href="consult.html" class="btn btn-ghost btn-lg">어떤 시설이 맞을지 상담받기</a>
           </div>
         </form>
@@ -49,12 +50,12 @@
         <div class="pick-row">
           <a class="pick" href="search.html">
             <strong>요양원 · 장기요양시설</strong>
-            <span>노인요양시설·그룹홈·주야간보호·방문요양</span>
-            <span class="pick-go">요양시설 찾기 →</span>
+            <span>일상 돌봄·식사·목욕 지원 (장기요양보험 적용)</span>
+            <span class="pick-go">요양원·시설 찾기 →</span>
           </a>
           <a class="pick" href="hospital.html">
             <strong>요양병원</strong>
-            <span>치료·의료 관리가 필요한 어르신</span>
+            <span>의사 진료·재활·의료 처치 중심 (건강보험 적용)</span>
             <span class="pick-go">요양병원 찾기 →</span>
           </a>
         </div>
@@ -64,22 +65,31 @@
 
   <section class="block">
     <div class="wrap">
-      <div class="section-head"><h2>지역으로 찾기</h2><a class="more" href="search.html">전체 보기 →</a></div>
+      <div class="section-head">
+        <div class="head-txt"><h2>우리 동네 지역별 찾기</h2><p class="section-sub">시·도를 누르면 해당 지역의 요양원·시설을 바로 볼 수 있습니다.</p></div>
+        <a class="more" href="search.html">전체 보기 →</a>
+      </div>
       <div class="region-grid" id="regionGrid"></div>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
-      <div class="section-head"><h2>시설 유형 알아보기</h2><a class="more" href="guide.html">유형별 차이 가이드 →</a></div>
+      <div class="section-head">
+        <div class="head-txt"><h2>시설 종류, 한눈에 이해하기</h2><p class="section-sub">어려운 법정 용어를 쉬운 말로 정리했습니다. 우리 가족에게 맞는 유형을 찾아보세요.</p></div>
+        <a class="more" href="guide.html">유형별 차이 가이드 →</a>
+      </div>
       <div class="type-grid" id="typeGrid"></div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <div class="section-head"><h2>유형별 바로가기</h2></div>
-      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="section-head">
+        <div class="head-txt"><h2>어떤 상황이신가요?</h2><p class="section-sub">지금 상황과 가장 가까운 것을 고르시면 맞는 시설로 바로 이동합니다.</p></div>
+        <a class="more" href="search.html">전체 시설 검색 →</a>
+      </div>
+      <div class="situation-grid" id="situationGrid"></div>
     </div>
   </section>
 
@@ -91,6 +101,16 @@
   </section>
 
   <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="head-txt"><h2>처음 준비하는 가족을 위한 돌봄 가이드</h2><p class="section-sub">등급 신청부터 비용·견학까지, 순서대로 읽으면 준비가 끝납니다.</p></div>
+        <a class="more" href="guide.html">전체 가이드 보기 →</a>
+      </div>
+      <div class="guide-grid guide-grid--4" id="homeGuides"></div>
+    </div>
+  </section>
+
+  <section class="block alt">
     <div class="wrap" style="max-width:820px">
       <div class="section-head"><h2>자주 묻는 질문</h2></div>
       <div id="faqList"></div>
@@ -101,8 +121,8 @@
 <div id="chrome-footer"></div>
 
 <script src="assets/js/regioncodes.js?v=20261120a"></script>
-<script src="assets/js/data.js?v=20261125a"></script>
-<script src="assets/js/app.js?v=20261206b"></script>
+<script src="assets/js/data.js?v=20261207a"></script>
+<script src="assets/js/app.js?v=20261207a"></script>
 <script>
   mountChrome("");
 
@@ -118,6 +138,11 @@
     a.href = "search.html?type=" + encodeURIComponent(type);
     a.textContent = label; qt.appendChild(a);
   });
+  const qtHospital = document.createElement("a");
+  qtHospital.href = "hospital.html";
+  qtHospital.textContent = "요양병원";
+  qtHospital.className = "tag-hospital";
+  qt.appendChild(qtHospital);
 
   document.getElementById("regionGrid").innerHTML = REGIONS.map(r =>
     `<a href="search.html?sido=${encodeURIComponent(r.name)}">${r.name}<small>${r.count ? r.count.toLocaleString() + "곳" : "준비중"}</small></a>`).join("");
@@ -127,12 +152,20 @@
        <div class="ico"><img src="${typeIcon(t.name)}" alt="" loading="lazy"></div><h3>${t.label}</h3><p>${t.desc}</p>
      </a>`).join("");
 
-  document.getElementById("collectionGrid").innerHTML = COLLECTIONS.map(c => {
-    const i = c.q.indexOf("=");
-    const href = "search.html?" + c.q.slice(0, i) + "=" + encodeURIComponent(c.q.slice(i + 1));
-    return `<a class="collection-card" style="background:linear-gradient(135deg,${c.c1},${c.c2})" href="${href}">
-       <h3>${c.title}</h3><p>${c.desc}</p></a>`;
+  document.getElementById("situationGrid").innerHTML = SITUATIONS.map(s => {
+    const href = s.href || "search.html?type=" + encodeURIComponent(s.type);
+    return `<a class="situation-card" style="--c:${s.color}" href="${href}">
+       <strong>${s.need}</strong>
+       <span class="sic-type">${s.label}</span>
+       <span class="sic-go">바로 찾아보기 →</span></a>`;
   }).join("");
+
+  const homeGuideHrefs = ["guide-types.html", "guide-grade.html", "guide-cost.html", "guide-checklist.html"];
+  document.getElementById("homeGuides").innerHTML = GUIDES.filter(g => homeGuideHrefs.includes(g.href)).map(g =>
+    `<a class="guide-card" href="${g.href}">
+      <div class="ph"><img src="assets/media/scene/${g.img}.jpg?v=${ASSET_V}" alt="" loading="lazy"></div>
+      <div class="txt"><div class="cat">${g.cat}</div><h3>${g.title}</h3><p>${g.desc}</p></div>
+    </a>`).join("");
 
   document.getElementById("faqList").innerHTML = FAQS.map(f =>
     `<details class="faq-item"><summary>${f.q}</summary><div class="ans">${f.a}</div></details>`).join("");
