@@ -118,6 +118,8 @@ nav.main .cta:hover { background: var(--orange-dark); }
 }
 .searchbox h2 { font-size: 1.15rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
 .search-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+/* 첫 화면 검색 폼: PC는 3열, 좁은 화면에서는 2열→1열로 넓힌다(인라인 스타일 대신 이 클래스로 제어). */
+.search-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .field label { display: block; font-size: .82rem; font-weight: 700; color: var(--gray); margin-bottom: 6px; }
 .field select, .field input {
   width: 100%; padding: 12px 12px; border: 1px solid var(--line); border-radius: 8px;
@@ -383,6 +385,7 @@ footer.site .disclaimer { border-top: 1px solid #3a444c; margin-top: 30px; paddi
   nav.main.open ul { flex-direction: column; align-items: stretch; gap: 4px; }
   nav.main.open a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
   .search-grid { grid-template-columns: repeat(2, 1fr); }
+  .search-grid--3 { grid-template-columns: repeat(2, 1fr); }
   .region-grid { grid-template-columns: repeat(3, 1fr); }
   .type-grid, .collection-grid, .guide-grid { grid-template-columns: 1fr 1fr; }
   .search-layout, .detail-grid, .consult-layout { grid-template-columns: 1fr; }
@@ -395,6 +398,7 @@ footer.site .disclaimer { border-top: 1px solid #3a444c; margin-top: 30px; paddi
   .logo .logo-tag { display: none; }
   .logo .logo-img { height: 40px; }
   .search-grid { grid-template-columns: 1fr; }
+  .search-grid--3 { grid-template-columns: 1fr; }
   .type-grid, .collection-grid, .guide-grid, .region-grid { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: 1.6rem; }
   .search-actions { flex-direction: column; }
