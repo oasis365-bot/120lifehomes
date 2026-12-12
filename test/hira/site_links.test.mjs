@@ -75,7 +75,7 @@ test('확정된 회사 정보만 표시한다(상호·사업자번호·대표·�
 test('메뉴와 푸터에서 요양시설·요양병원 두 갈래로 바로 갈 수 있다', () => {
   const { header, footer } = renderChrome();
   const nav = header.slice(header.indexOf('<nav class="main">'));
-  assert.equal(nav.split('<a href="search.html" data-p="search">요양원·시설 찾기</a>').length - 1, 1, '요양원·시설 메뉴 1개');
-  assert.equal(nav.split('<a href="hospital.html" data-p="hospital">요양병원 찾기</a>').length - 1, 1, '요양병원 메뉴 1개');
-  assert.ok(footer.includes('<a href="hospital.html">요양병원 찾기</a>'), '푸터 요양병원 링크');
+  assert.equal(nav.split('<a href="/search" data-p="search">요양원·시설 찾기</a>').length - 1, 1, '요양원·시설 메뉴 1개');
+  assert.equal(nav.split('<a href="/hospital" data-p="hospital">요양병원 찾기</a>').length - 1, 1, '요양병원 메뉴 1개');
+  assert.ok(footer.includes('<a href="/hospital">요양병원 찾기</a>'), '푸터 요양병원 링크');
 });

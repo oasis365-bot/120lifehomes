@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>요양원·장기요양시설 찾기 | 120 라이프홈즈</title>
 <meta name="description" content="노인요양시설·그룹홈·주야간보호·방문요양 등 일상 돌봄이 필요한 어르신 시설을 지역과 유형, 기관명으로 검색합니다. 국민건강보험공단 공공데이터 기반.">
+<link rel="canonical" href="https://www.120lifehomes.com/search">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="120 라이프홈즈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="요양원·장기요양시설 찾기 | 120 라이프홈즈">
+<meta property="og:description" content="노인요양시설·그룹홈·주야간보호·방문요양 등 일상 돌봄이 필요한 어르신 시설을 지역과 유형, 기관명으로 검색합니다. 국민건강보험공단 공공데이터 기반.">
+<meta property="og:url" content="https://www.120lifehomes.com/search">
+<meta property="og:image" content="https://www.120lifehomes.com/assets/media/scene/family.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=20261207a">
@@ -13,14 +21,14 @@
 <div id="chrome-header"></div>
 
 <main class="wrap">
-  <div class="breadcrumb"><a href="index.html">홈</a> › 요양원·시설 찾기</div>
+  <div class="breadcrumb"><a href="/">홈</a> › 요양원·시설 찾기</div>
 
   <header class="page-head">
     <h1>요양원 · 장기요양시설 찾기</h1>
     <p class="page-head-lead">노인요양시설·그룹홈·주야간보호·방문요양 등 일상 돌봄이 필요한 어르신 시설 검색</p>
   </header>
 
-  <a class="xlink" href="hospital.html">
+  <a class="xlink" href="/hospital">
     <span class="xlink-ico" aria-hidden="true">🏥</span>
     <span class="xlink-txt">
       <strong>치료·의료 관리가 필요하신가요?</strong>
@@ -209,14 +217,14 @@
     if (q.grade) u.set("grade", q.grade);
     if (q.type) u.set("type", q.type);
     if (q.q) u.set("q", q.q);
-    history.replaceState(null, "", "search.html?" + u.toString());
+    history.replaceState(null, "", "/search?" + u.toString());
     fetchPage(true);
   }
   function resetFilters() {
     document.getElementById("filterForm").reset();
     document.querySelector('input[name="ftype"][value=""]').checked = true;
     fillSigungu();
-    history.replaceState(null, "", "search.html");
+    history.replaceState(null, "", "/search");
     fetchPage(true);
   }
   function loadMore() { if (!done) { page += 1; fetchPage(false); } }
