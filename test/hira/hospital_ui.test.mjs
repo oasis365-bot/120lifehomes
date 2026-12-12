@@ -746,8 +746,8 @@ test('통합: from 은 q/sido/sigungu/page 만 재구성, //evil·외부 URL 불
     const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('/hospital') === 0);
     assert.ok(back, `back 링크 있음: ${bad.slice(0, 30)}`);
     const href = back.getAttribute('href');
-    // 항상 hospital.html 로 시작하는 상대경로. 외부 스킴·// 로 시작 불가
-    assert.match(href, /^hospital\.html(\?|$)/, `href 형식: ${href.slice(0, 60)}`);
+    // 항상 /hospital 로 시작하는 사이트 내부 경로. 외부 스킴·// 로 시작 불가
+    assert.match(href, /^\/hospital(\?|$)/, `href 형식: ${href.slice(0, 60)}`);
     assert.equal(/^https?:|^\/\/|^javascript:|evil\.com/.test(href), false, `외부 이동 가능: ${href.slice(0, 60)}`);
     const bsp = new URLSearchParams((href.split('?')[1] || ''));
     for (const k of [...new Set([...bsp.keys()])]) {
