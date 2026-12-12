@@ -129,7 +129,7 @@
     if (backSearch && backSearch.charAt(0) === '?') {
       p.set('from', backSearch.slice(1));
     }
-    return 'hospital-facility.html?' + p.toString();
+    return '/hospital-facility?' + p.toString();
   }
 
   // 브라우저 주소창·카드 from 에 쓸 검색 상태 쿼리스트링 ('' = 조건 없음).
@@ -387,7 +387,7 @@
     root.appendChild(section('자료 기준', dataChildren));
 
     // 목록으로 돌아가기
-    var backHref = hasValue(opts.backSearch) ? ('hospital.html' + opts.backSearch) : 'hospital.html';
+    var backHref = hasValue(opts.backSearch) ? ('/hospital' + opts.backSearch) : '/hospital';
     var back = el('a', { className: 'h-back', text: '← 목록으로 돌아가기', attrs: { href: backHref } });
     root.appendChild(back);
 
@@ -425,7 +425,7 @@
     deps = deps || {};
     var fetchImpl = deps.fetch || (typeof fetch !== 'undefined' ? fetch.bind(global) : null);
     var hist = deps.history || (typeof history !== 'undefined' ? history : null);
-    var loc = deps.location || (typeof location !== 'undefined' ? location : { search: '', pathname: 'hospital.html' });
+    var loc = deps.location || (typeof location !== 'undefined' ? location : { search: '', pathname: '/hospital' });
     var d = doc();
 
     var elPrep = root.querySelector('[data-h="prep"]');
@@ -636,7 +636,7 @@
 
       if (hist && hist.replaceState) {
         var qsPart = stateToSearch(state);
-        try { hist.replaceState(null, '', qsPart || (loc.pathname || 'hospital.html')); } catch (e) {}
+        try { hist.replaceState(null, '', qsPart || (loc.pathname || '/hospital')); } catch (e) {}
       }
 
       if (elList) elList.textContent = '';
@@ -763,7 +763,7 @@
       var box = el('div', { className: 'h-empty', children: [
         el('h1', { text: '요양병원을 찾을 수 없습니다' }),
         el('p', { text: '주소가 잘못되었거나 아직 공개되지 않은 기관입니다.' }),
-        el('a', { className: 'h-back', text: '← 요양병원 검색으로', attrs: { href: 'hospital.html' + backSearch } })
+        el('a', { className: 'h-back', text: '← 요양병원 검색으로', attrs: { href: '/hospital' + backSearch } })
       ] });
       elBody.appendChild(box);
     }

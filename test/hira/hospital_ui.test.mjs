@@ -204,7 +204,7 @@ test('facilityCard: 공개값만, null 은 "정보 없음" 규칙', () => {
   assert.ok(txt.includes('적정성평가 2등급'));
   assert.ok(txt.includes('+1')); // specialties 5개 표시 + 나머지 1
   // 상세 링크
-  const link = card.querySelectorAll('A').find((a) => a.getAttribute('href') && a.getAttribute('href').indexOf('hospital-facility.html') === 0);
+  const link = card.querySelectorAll('A').find((a) => a.getAttribute('href') && a.getAttribute('href').indexOf('/hospital-facility') === 0);
   assert.ok(link);
   assert.equal(new URLSearchParams(link.getAttribute('href').split('?')[1]).get('id'), 'H-x1');
 });
@@ -245,7 +245,7 @@ test('renderList: 카드 목록을 textContent 초기화 후 채운다', () => {
   assert.ok(cont.textContent.includes('A병원'));
   assert.equal(cont.textContent.includes('이전내용'), false);
   // backSearch 가 상세 링크 from 에 전달됨
-  const a = cont.querySelectorAll('A').find((x) => (x.getAttribute('href') || '').indexOf('hospital-facility.html') === 0);
+  const a = cont.querySelectorAll('A').find((x) => (x.getAttribute('href') || '').indexOf('/hospital-facility') === 0);
   assert.equal(new URLSearchParams(a.getAttribute('href').split('?')[1]).get('from'), 'q=A');
 });
 
@@ -291,8 +291,8 @@ test('renderDetail: 전 섹션 + medical_services 는 보류(렌더 안 함)', (
   assert.equal(hp.getAttribute('href'), 'https://example-hospital.kr/');
   assert.equal(hp.getAttribute('rel'), 'noopener noreferrer nofollow');
   // 목록으로 링크가 backSearch 유지
-  const back = cont.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('hospital.html') === 0);
-  assert.equal(back.getAttribute('href'), 'hospital.html?sido=경기도');
+  const back = cont.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('/hospital') === 0);
+  assert.equal(back.getAttribute('href'), '/hospital?sido=경기도');
 });
 
 test('renderDetail: 위험한 homepage 는 링크로 만들지 않는다', () => {
@@ -492,7 +492,7 @@ test('상세 컨트롤러: flag=true 정상/없음/오류', async () => {
   await UI.initDetail(root, { fetch: f, location: { search: '?id=H-1&from=' + encodeURIComponent('sido=서울특별시&page=2') } });
   assert.equal(els.body.hidden, false);
   assert.ok(els.body.textContent.includes('정상요양병원'));
-  const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('hospital.html') === 0);
+  const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('/hospital') === 0);
   const bsp0 = new URLSearchParams(back.getAttribute('href').split('?')[1]);
   assert.equal(bsp0.get('sido'), '서울특별시');
   assert.equal(bsp0.get('page'), '2');
@@ -532,7 +532,7 @@ test('상세 컨트롤러: from 파라미터는 q/sido/sigungu/page 만 통과�
     ['/api/hospital/facility', mkRes(200, { facility: { id: 'H-1', name: 'x', address: 'a' } })],
   ]);
   await UI.initDetail(root, { fetch: f, location: { search: '?id=H-1&from=' + encodeURIComponent('q=a&evil=<script>&page=3&redirect=http://x') } });
-  const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('hospital.html') === 0);
+  const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('/hospital') === 0);
   const bsp = new URLSearchParams(back.getAttribute('href').split('?')[1]);
   assert.deepEqual([...new Set([...bsp.keys()])].sort(), ['page', 'q']);
   assert.equal(bsp.get('q'), 'a');
@@ -566,7 +566,7 @@ test('LTC 회귀: 기존 화면은 요양병원으로 “이동”만 하고 병
   // app.js 는 공통 크롬(메뉴·푸터)에서 링크만 만든다.
   const app = read('assets/js/app.js');
   assert.equal(/hospital\.js|hospital-facility|\/api\/hospital\//.test(app), false, 'app.js 가 요양병원 코드 참조');
-  assert.ok(app.includes('href="hospital.html"'), 'app.js 메뉴·푸터 링크');
+  assert.ok(app.includes('href="/hospital"'), 'app.js 메뉴·푸터 링크');
   // 공통 함수는 그대로
   assert.ok(read('assets/js/app.js').includes('function mountChrome'));
   assert.ok(read('assets/js/data.js').includes('function ymd'));
@@ -575,8 +575,8 @@ test('LTC 회귀: 기존 화면은 요양병원으로 “이동”만 하고 병
 });
 
 test('메뉴·홈 화면에서 요양병원 찾기로 바로 갈 수 있다', () => {
-  assert.ok(read('assets/js/app.js').includes('href="hospital.html"'));
-  assert.ok(read('index.html').includes('href="hospital.html"'));
+  assert.ok(read('assets/js/app.js').includes('href="/hospital"'));
+  assert.ok(read('index.html').includes('href="/hospital"'));
 });
 
 /* ================= 1B-4D PR 전 최종 통합점검 ================= */
@@ -743,7 +743,7 @@ test('통합: from 은 q/sido/sigungu/page 만 재구성, //evil·외부 URL 불
     ]);
     // eslint-disable-next-line no-await-in-loop
     await UI.initDetail(root, { fetch: f, location: { search: '?id=H-1&from=' + encodeURIComponent(bad) } });
-    const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('hospital.html') === 0);
+    const back = els.body.querySelectorAll('A').find((a) => (a.getAttribute('href') || '').indexOf('/hospital') === 0);
     assert.ok(back, `back 링크 있음: ${bad.slice(0, 30)}`);
     const href = back.getAttribute('href');
     // 항상 hospital.html 로 시작하는 상대경로. 외부 스킴·// 로 시작 불가

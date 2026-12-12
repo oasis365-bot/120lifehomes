@@ -33,16 +33,16 @@ function mountChrome(activePage) {
     </div>
   </div></div>
   <header class="site"><div class="wrap">
-    <a href="index.html" class="logo">
+    <a href="/" class="logo">
       <img src="assets/logo-120lifehomes.png?v=2" alt="120라이프홈즈 · 120 Life HOMES" class="logo-img" width="1405" height="478">
       <span class="logo-tag">전국 요양시설·<br>요양병원 검색</span>
     </a>
     <button class="menu-toggle" onclick="toggleMenu()" aria-label="메뉴">☰</button>
     <nav class="main"><ul>
-      <li><a href="search.html" data-p="search">요양원·시설 찾기</a></li>
-      <li><a href="hospital.html" data-p="hospital">요양병원 찾기</a></li>
-      <li><a href="guide.html" data-p="guide">돌봄 가이드</a></li>
-      <li><a href="consult.html" data-p="consult">무료 입소 상담</a></li>
+      <li><a href="/search" data-p="search">요양원·시설 찾기</a></li>
+      <li><a href="/hospital" data-p="hospital">요양병원 찾기</a></li>
+      <li><a href="/guide" data-p="guide">돌봄 가이드</a></li>
+      <li><a href="/consult" data-p="consult">무료 입소 상담</a></li>
       <li><a href="${NEWS_URL}" rel="noopener">120 LIFE NEWS</a></li>
     </ul></nav>
   </div></header>`;
@@ -51,7 +51,7 @@ function mountChrome(activePage) {
   <div class="cta-banner"><div class="wrap">
     <h2>어디서부터 알아봐야 할지 막막하신가요?</h2>
     <p>요양 상담 전문가가 조건에 맞는 시설을 무료로 골라 드립니다.</p>
-    <a href="consult.html" class="btn btn-ghost btn-lg">무료 상담 신청하기</a>
+    <a href="/consult" class="btn btn-ghost btn-lg">무료 상담 신청하기</a>
   </div></div>
   <footer class="site"><div class="wrap">
     <div class="cols">
@@ -60,25 +60,25 @@ function mountChrome(activePage) {
         <p>우리 가족에게 맞는 요양시설을, 전국 어디서나 쉽고 투명하게 찾을 수 있도록 돕는 요양시설 검색 플랫폼입니다.</p>
       </div>
       <div><h4>시설 찾기</h4><ul>
-        <li><a href="search.html?type=%EB%85%B8%EC%9D%B8%EC%9A%94%EC%96%91%EC%8B%9C%EC%84%A4">노인요양시설(요양원)</a></li>
-        <li><a href="search.html?type=%EB%85%B8%EC%9D%B8%EC%9A%94%EC%96%91%EA%B3%B5%EB%8F%99%EC%83%9D%ED%99%9C%EA%B0%80%EC%A0%95">그룹홈</a></li>
-        <li><a href="search.html?type=%EC%A3%BC%EC%95%BC%EA%B0%84%EB%B3%B4%ED%98%B8">주야간보호</a></li>
-        <li><a href="search.html?type=%EB%B0%A9%EB%AC%B8%EC%9A%94%EC%96%91">방문요양</a></li>
-        <li><a href="search.html">전체 시설 검색</a></li>
-        <li><a href="hospital.html">요양병원 찾기</a></li>
+        <li><a href="/search?type=%EB%85%B8%EC%9D%B8%EC%9A%94%EC%96%91%EC%8B%9C%EC%84%A4">노인요양시설(요양원)</a></li>
+        <li><a href="/search?type=%EB%85%B8%EC%9D%B8%EC%9A%94%EC%96%91%EA%B3%B5%EB%8F%99%EC%83%9D%ED%99%9C%EA%B0%80%EC%A0%95">그룹홈</a></li>
+        <li><a href="/search?type=%EC%A3%BC%EC%95%BC%EA%B0%84%EB%B3%B4%ED%98%B8">주야간보호</a></li>
+        <li><a href="/search?type=%EB%B0%A9%EB%AC%B8%EC%9A%94%EC%96%91">방문요양</a></li>
+        <li><a href="/search">전체 시설 검색</a></li>
+        <li><a href="/hospital">요양병원 찾기</a></li>
       </ul></div>
       <div><h4>가이드</h4><ul>
-        <li><a href="guide-grade.html">장기요양등급 신청</a></li>
-        <li><a href="guide-cost.html">비용·지원 제도</a></li>
-        <li><a href="guide-checklist.html">시설 견학 체크리스트</a></li>
-        <li><a href="guide-dementia.html">치매 돌봄</a></li>
+        <li><a href="/guide-grade">장기요양등급 신청</a></li>
+        <li><a href="/guide-cost">비용·지원 제도</a></li>
+        <li><a href="/guide-checklist">시설 견학 체크리스트</a></li>
+        <li><a href="/guide-dementia">치매 돌봄</a></li>
       </ul></div>
       <div><h4>회사</h4><ul>
-        <li><a href="about.html">회사 소개</a></li>
-        <li><a href="consult.html">시설 등록·제휴 문의</a></li>
+        <li><a href="/about">회사 소개</a></li>
+        <li><a href="/consult">시설 등록·제휴 문의</a></li>
         <li><a href="${NEWS_URL}" rel="noopener">120 LIFE NEWS · 생활뉴스</a></li>
-        <li><a href="terms.html">이용약관</a></li>
-        <li><a href="privacy.html"><strong>개인정보처리방침</strong></a></li>
+        <li><a href="/terms">이용약관</a></li>
+        <li><a href="/privacy"><strong>개인정보처리방침</strong></a></li>
       </ul></div>
     </div>
     <div class="disclaimer">
@@ -154,7 +154,7 @@ function facilityCardHTML(f) {
   const isResidential = ["노인요양시설", "노인요양공동생활가정"].includes(f.type_label);
   const addrShort = f.address || region;
   return `
-  <a class="facility-card" href="facility.html?id=${encodeURIComponent(f.id)}">
+  <a class="facility-card" href="/facility?id=${encodeURIComponent(f.id)}">
     <div class="thumb">
       <img class="t-photo" src="${typeImg(f.type_label)}" alt="" loading="lazy">
     </div>
@@ -177,19 +177,65 @@ function facilityCardHTML(f) {
 }
 
 /* ---------- 가이드 상세 페이지: 다른 가이드 링크 ---------- */
+// 링크 표기 차이("/guide-types" ↔ "guide-types.html" ↔ "/guide-types/")를 같은 페이지로 본다.
+function pageKey(href) {
+  return String(href || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "")
+    .replace(/^\/+/, "").replace(/\/+$/, "").replace(/\.html$/, "");
+}
 function renderGuideMore(currentHref) {
   const el = document.getElementById("guide-more");
   if (!el || typeof GUIDES === "undefined") return;
-  const others = GUIDES.filter(g => g.href && g.href !== currentHref);
+  const others = GUIDES.filter(g => g.href && pageKey(g.href) !== pageKey(currentHref));
   el.innerHTML = `
     <h2>다른 주제별 가이드</h2>
     <ul>
       ${others.map(g => `<li><a href="${g.href}">${esc(g.title)}</a> <span style="color:var(--gray)">— ${esc(g.cat)}</span></li>`).join("")}
     </ul>
-    <p style="margin-top:14px"><a href="guide.html">← 돌봄 가이드 전체 보기</a></p>`;
+    <p style="margin-top:14px"><a href="/guide">← 돌봄 가이드 전체 보기</a></p>`;
 }
 
 /* ---------- 쿼리스트링 ---------- */
 function qs() {
   return Object.fromEntries(new URLSearchParams(location.search).entries());
 }
+
+/* ---------- 페이지 메타(제목·설명·canonical·OG) 갱신 ---------- */
+// 정적 페이지는 HTML <head> 에 직접 넣어 두고, 시설 상세처럼 내용이 JS 로 정해지는
+// 페이지는 이 함수로 한 번에 맞춘다. 주소는 모두 clean URL(확장자 없음) 기준이다.
+const SITE_ORIGIN = "https://www.120lifehomes.com";
+const OG_IMAGE_DEFAULT = SITE_ORIGIN + "/assets/media/scene/family.jpg";
+
+function headEl() {
+  return document.head || document.getElementsByTagName("head")[0];
+}
+function upsertMeta(attrName, attrValue, content) {
+  if (!content) return;
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attrName, attrValue);
+    headEl().appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+function upsertCanonical(href) {
+  if (!href) return;
+  let el = document.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", "canonical");
+    headEl().appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+window.setPageMeta = function (opts) {
+  opts = opts || {};
+  if (opts.title) document.title = opts.title;
+  upsertMeta("name", "description", opts.description);
+  upsertCanonical(opts.canonical);
+  upsertMeta("property", "og:title", opts.ogTitle || opts.title);
+  upsertMeta("property", "og:description", opts.ogDescription || opts.description);
+  upsertMeta("property", "og:url", opts.canonical);
+  upsertMeta("property", "og:type", opts.ogType || "website");
+  upsertMeta("property", "og:image", opts.ogImage || OG_IMAGE_DEFAULT);
+};

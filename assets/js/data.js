@@ -61,17 +61,17 @@ const SITUATIONS = [
   { need: "집처럼 아담한 곳(9인 이하)을 찾아요", label: "그룹홈(공동생활가정)", type: "노인요양공동생활가정", color: "#5aa85a" },
   { need: "낮에만 모시고 저녁엔 집으로 와요", label: "주야간보호센터", type: "주야간보호", color: "#e0912f" },
   { need: "집으로 선생님이 오셨으면 해요", label: "방문요양·간호·목욕", type: "방문요양", color: "#3a9bd4" },
-  { need: "치료·재활·입원이 필요해요", label: "요양병원", href: "hospital.html", color: "#2f7fb5" },
+  { need: "치료·재활·입원이 필요해요", label: "요양병원", href: "/hospital", color: "#2f7fb5" },
   { need: "며칠만 잠깐 맡겨야 해요", label: "단기보호", type: "단기보호", color: "#8367d8" },
 ];
 
 const GUIDES = [
-  { cat: "제도 이해", title: "요양시설 종류, 한눈에 정리", desc: "요양원·그룹홈·주야간보호·요양병원은 무엇이 다를까요? 우리 가족에게 맞는 유형을 찾는 법.", color: "#2e8b57", img: "tea", href: "guide-types.html" },
-  { cat: "신청 절차", title: "장기요양등급 신청부터 판정까지", desc: "국민건강보험공단 신청 → 방문조사 → 등급판정위원회. 준비물과 소요 기간을 안내합니다.", color: "#3a9bd4", img: "care", href: "guide-grade.html" },
-  { cat: "비용", title: "노인장기요양보험, 얼마나 지원되나요?", desc: "시설급여 본인부담 20%, 재가급여 15%. 감경 대상과 비급여 항목까지 계산해 봅니다.", color: "#e0912f", img: "welfare", href: "guide-cost.html" },
-  { cat: "시설 선택", title: "요양원 견학 체크리스트 25가지", desc: "냄새, 직원 표정, 식단표, 야간 인력, 계약서 독소조항까지 — 현장에서 꼭 확인할 것들.", color: "#8367d8", img: "daycare", href: "guide-checklist.html" },
-  { cat: "입소 준비", title: "입소 전 준비물과 계약 시 주의사항", desc: "필요 서류, 개인 물품, 표준약관 확인, 보증금 반환 조건을 미리 챙기세요.", color: "#5aa85a", img: "short", href: "guide-prep.html" },
-  { cat: "치매 돌봄", title: "치매 어르신, 시설 적응을 돕는 법", desc: "초기 면회 빈도, 익숙한 물건, 이별 인사 방법 등 적응기를 함께 넘기는 요령.", color: "#b5546a", img: "nurse", href: "guide-dementia.html" },
+  { cat: "제도 이해", title: "요양시설 종류, 한눈에 정리", desc: "요양원·그룹홈·주야간보호·요양병원은 무엇이 다를까요? 우리 가족에게 맞는 유형을 찾는 법.", color: "#2e8b57", img: "tea", href: "/guide-types" },
+  { cat: "신청 절차", title: "장기요양등급 신청부터 판정까지", desc: "국민건강보험공단 신청 → 방문조사 → 등급판정위원회. 준비물과 소요 기간을 안내합니다.", color: "#3a9bd4", img: "care", href: "/guide-grade" },
+  { cat: "비용", title: "노인장기요양보험, 얼마나 지원되나요?", desc: "시설급여 본인부담 20%, 재가급여 15%. 감경 대상과 비급여 항목까지 계산해 봅니다.", color: "#e0912f", img: "welfare", href: "/guide-cost" },
+  { cat: "시설 선택", title: "요양원 견학 체크리스트 25가지", desc: "냄새, 직원 표정, 식단표, 야간 인력, 계약서 독소조항까지 — 현장에서 꼭 확인할 것들.", color: "#8367d8", img: "daycare", href: "/guide-checklist" },
+  { cat: "입소 준비", title: "입소 전 준비물과 계약 시 주의사항", desc: "필요 서류, 개인 물품, 표준약관 확인, 보증금 반환 조건을 미리 챙기세요.", color: "#5aa85a", img: "short", href: "/guide-prep" },
+  { cat: "치매 돌봄", title: "치매 어르신, 시설 적응을 돕는 법", desc: "초기 면회 빈도, 익숙한 물건, 이별 인사 방법 등 적응기를 함께 넘기는 요령.", color: "#b5546a", img: "nurse", href: "/guide-dementia" },
 ];
 
 const FAQS = [
